@@ -13,7 +13,19 @@ Create a spiffe entry for ssh hostkeys inside the VM.
 bash spire-create-entry.sh
 ```
 
-After 5 minutes (the VM is slow), add the SSH CA to the known hosts and ssh to the VM (with hostkeys automatically recognised).
+Connect by accepting the keys:
+
+```
+bash vm-ssh-without-spiffe.sh
+```
+
+After 5 minutes (the VM is slow), run `/usr/local/sbin/enable-ssh-hostcert.sh` in the VM to generate the keys via Spiffe.
+
+Logout.
+
+Clean `./artifacts/known_hosts_spiffe`.
+
+Add the SSH CA to the known hosts and ssh to the VM (with hostkeys automatically recognised).
 
 ```
 bash vm-ssh.sh
