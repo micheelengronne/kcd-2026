@@ -9,19 +9,19 @@ You may need to rerun it twice or thrice to handle CRDs.
 bash install.sh
 ```
 
-Create a spiffe entry for ssh hostkeys inside the VM.
-
-```
-bash spire-create-entry.sh
-```
-
-Connect by accepting the keys:
+After 5 minutes, connect by accepting the keys (the VM is slow):
 
 ```
 bash vm-ssh-without-spiffe.sh
 ```
 
-After 5 minutes (the VM is slow), run `/usr/local/sbin/enable-ssh-hostcert.sh` in the VM to generate the keys via Spiffe.
+Create a spiffe entry for ssh hostkeys inside the VM:
+
+```
+bash spire-create-entry.sh
+```
+
+Run `/usr/local/sbin/enable-ssh-hostcert.sh` in the VM to generate the keys via Spiffe.
 
 Logout.
 
